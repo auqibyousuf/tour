@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Plus, Hotel, Car, Package, Users, BarChart3, Settings } from 'lucide-react'
+import { Plus, Hotel, Car, Package, Users, BarChart3, Settings, MapPin } from 'lucide-react'
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState('dashboard')
@@ -67,11 +67,13 @@ export default function AdminPage() {
 
         {/* Main Content Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList className="grid w-full grid-cols-7">
             <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
             <TabsTrigger value="hotels">Hotels</TabsTrigger>
             <TabsTrigger value="cabs">Cabs</TabsTrigger>
             <TabsTrigger value="packages">Packages</TabsTrigger>
+            <TabsTrigger value="agents">Travel Agents</TabsTrigger>
+            <TabsTrigger value="destinations">Destinations</TabsTrigger>
             <TabsTrigger value="bookings">Bookings</TabsTrigger>
           </TabsList>
 
@@ -352,15 +354,47 @@ export default function AdminPage() {
           <TabsContent value="packages" className="space-y-6">
             <div className="flex items-center justify-between">
               <h2 className="text-2xl font-semibold">Travel Packages</h2>
-              <Button>
+              <Button onClick={() => window.open('/admin/packages', '_blank')}>
                 <Plus className="h-4 w-4 mr-2" />
-                Create Package
+                Manage Packages
               </Button>
             </div>
             <div className="text-center py-12">
               <Package className="h-12 w-12 text-slate-400 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">No packages yet</h3>
-              <p className="text-slate-600">Create your first travel package to get started</p>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">Package Management</h3>
+              <p className="text-slate-600">Click "Manage Packages" to access the full package management system</p>
+            </div>
+          </TabsContent>
+
+          {/* Travel Agents Tab */}
+          <TabsContent value="agents" className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-semibold">Travel Agents</h2>
+              <Button onClick={() => window.open('/admin/agents', '_blank')}>
+                <Plus className="h-4 w-4 mr-2" />
+                Manage Agents
+              </Button>
+            </div>
+            <div className="text-center py-12">
+              <Users className="h-12 w-12 text-slate-400 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">Agent Management</h3>
+              <p className="text-slate-600">Click "Manage Agents" to add and manage travel agents</p>
+            </div>
+          </TabsContent>
+
+          {/* Destinations Tab */}
+          <TabsContent value="destinations" className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-semibold">Destinations</h2>
+              <Button>
+                <Plus className="h-4 w-4 mr-2" />
+                Add Destination
+              </Button>
+            </div>
+            <div className="text-center py-12">
+              <MapPin className="h-12 w-12 text-slate-400 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">Destination Management</h3>
+              <p className="text-slate-600">Add and manage travel destinations with detailed information</p>
             </div>
           </TabsContent>
 

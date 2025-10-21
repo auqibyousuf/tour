@@ -57,7 +57,7 @@ git add .
 git commit -m "Initial commit: TourApp with all features"
 
 # Create GitHub repository and push
-git remote add origin https://github.com/yourusername/tourapp.git
+git remote add origin https://github.com/yourusername/tour.git
 git branch -M main
 git push -u origin main
 ```
